@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSphere | Cast Your Vote</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">Vote<span>Sphere</span></a>
+        <span class="live"><i></i> LIVE POLL</span>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">YOUR VOICE MATTERS</p>
+            <h1>Every vote<br><span>makes a difference.</span></h1>
+            <p class="subtitle">Choose your favorite and cast your vote. Watch the results update instantly.</p>
+            <div class="total-box">
+                <div class="total-icon">✦</div>
+                <div><strong id="total-votes">{{ total }}</strong><small>Total votes cast</small></div>
+            </div>
+        </section>
+
+        <section class="poll-section">
+            <div class="section-heading">
+                <div><p class="eyebrow">THE COMMUNITY POLL</p><h2>What's your favorite?</h2></div>
+                <span class="option-count">04 OPTIONS</span>
+            </div>
+
+            <div class="cards">
+                {% for item in items %}
+                <article class="card" id="card-{{ item.id }}">
+                    <div class="emoji">{{ item.emoji }}</div>
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.description }}</p>
+                    <div class="result-line">
+                        <span><strong id="count-{{ item.id }}">{{ counts[item.id] }}</strong> votes</span>
+                        <span id="percent-{{ item.id }}">
+                            {{ ((counts[item.id] / total * 100) | round | int) if total else 0 }}%
+                        </span>
+                    </div>
+                    <div class="progress"><div id="bar-{{ item.id }}" style="width: {{ (counts[item.id] / total * 100) if total else 0 }}%"></div></div>
+                    <button class="vote-btn" onclick="castVote({{ item.id }}, this)">Vote for {{ item.name }} <span>→</span></button>
+                </article>
+                {% endfor %}
+            </div>
+            <p id="message" class="message" role="status"></p>
+            <p class="note">This is a demonstration poll. You can vote more than once.</p>
+        </section>
+    </main>
+    <footer>VoteSphere <span>·</span> A simple database-powered polling application</footer>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
